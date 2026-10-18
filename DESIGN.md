@@ -18,8 +18,8 @@ Positionierung und Höhe von `100svh` beziehen sich auf das Editorfenster; die
 Seiteninhalte scrollen darüber. Eine eigene Stapelebene hält es hinter den
 bearbeitbaren Inhalten. Bei reduzierter Bewegung bleibt die Wiedergabe pausiert.
 
-Die eigentlichen Speisekarteneinträge bleiben in Pods/PHP. Beiträge,
-Beitragsübersicht und Vorschauen bleiben unverändert. Video, Öffnungszeiten,
+Die eigentlichen Speisekarteneinträge bleiben in Pods/PHP. Die öffentliche
+Beitragsausgabe, Beitragsübersicht und Vorschauen bleiben unverändert. Video, Öffnungszeiten,
 Navigation und Footer bleiben PHP-Ausgabe. Impressum und Datenschutz sind
 zusätzlich als vollständige Textseiten mit bearbeitbaren Überschriften,
 Absätzen und Listen verfügbar. Ihre bisherigen Templates, URLs, Texte,
@@ -36,3 +36,11 @@ sichtbar und bearbeitbar; der Seitentitel bleibt als Verwaltungsangabe erhalten.
 
 Die Startseiten-Vorschau endet direkt nach dem Footer. Der zusätzliche
 Gutenberg-Schreibraum von `40vh` nach dem Dokument wird dort ausgeblendet.
+
+Der Beitragseditor übernimmt das bestehende `single.php`-Layout: Kopfbild,
+Navigation, Zurück-Link, Datum, grüne Titelüberschrift mit Linie, cremefarbener
+Hintergrund, Jost und die responsive Bootstrap-Inhaltsbreite. Der native
+WordPress-Titel und die normalen Inhaltsblöcke bleiben direkt bearbeitbar.
+Kopfbereich, Datumsanzeige und Footer werden als geschützte Editor-Vorschau
+außerhalb des gespeicherten Inhalts eingefügt. Es erfolgt keine Umwandlung
+bestehender Beiträge; die öffentliche PHP-Ausgabe bleibt bestehen.

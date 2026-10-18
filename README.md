@@ -44,9 +44,9 @@ WordPress-Leerraum am Dokumentende wird über `assets/home-editor.css` entfernt.
 | Video, Navigation, Footer und Kontaktbutton | Bestehende Theme-Ausgabe; gesperrte Vorschau im Editor |
 
 Die folgenden Hauptschritte betreffen die **Startseite**. Die Unterseiten
-„Speisekarte“ und „Aktuelles“ sowie der Editor vorhandener Beiträge werden nicht
-umgestellt. Die zusätzliche Umstellung von **Impressum und Datenschutz** steht
-in Abschnitt 9.
+„Speisekarte“ und „Aktuelles“ werden nicht umgestellt. Die zusätzliche Umstellung
+von **Impressum und Datenschutz** steht in Abschnitt 9. Der **Beitragseditor**
+erhält die Darstellung des Beitragstemplates; siehe Abschnitt 10.
 Ein neues Block-Theme oder ein zusätzliches Import-Plugin wird nicht benötigt.
 
 ## 1. Vor dem Rollout
@@ -352,3 +352,53 @@ weder übertragen noch überschrieben. Weitere Textpflege erfolgt direkt unter
 **Seiten**. Wird der ganze Rollout zurückgenommen, die gesicherte frühere
 Theme-Version wiederherstellen: Sie zeigt wieder ihre bisherigen PHP-Rechtstexte.
 Die gespeicherten Block-Inhalte bleiben dabei in der Datenbank erhalten.
+
+## 10. Beiträge direkt im Theme-Design schreiben
+
+Der normale Block-Editor für **Beiträge** lädt jetzt die vorhandenen Theme-Styles
+und zeigt den Rahmen des Beitragstemplates: Kopfbild, Navigation, Zurück-Link,
+Datum und Footer. Der native WordPress-Beitragstitel erscheint an der Position
+der gestalteten Überschrift und bleibt direkt bearbeitbar. Texte, Bilder,
+Überschriften und Listen werden im Inhaltsbereich mit der Schrift, den Farben,
+Abständen und der responsiven Inhaltsbreite des Themes bearbeitet.
+
+### Zusätzliche Dateien für Live
+
+- `functions.php` mit der Einbindung von `inc/post-editor.php`.
+- `inc/post-editor.php` und `assets/post-editor.js` vollständig übertragen.
+- Die aktuelle `style.css` übertragen; `build/main.css` weiter bereitstellen.
+- Die bereits verwendeten `page-header.php`, `template-parts/home/navigation.php`,
+  `template-parts/home/footer.php` und ihre Assets beibehalten.
+
+Es gibt keinen zusätzlichen Einrichtungsbutton und keine Datenmigration.
+Bestehende Beiträge, Titel, URLs, Veröffentlichungstermine, Kategorien und
+Beitragsbilder bleiben erhalten. Die neue Darstellung gilt für bestehende und
+neu angelegte Beiträge. Das öffentliche `single.php` und die PHP-Beitragskarten
+auf der Startseite und unter „Aktuelles“ werden dadurch nicht geändert.
+
+### Schritte im Backend
+
+1. Nach dem Theme-Update den Browser-Tab des Editors neu laden.
+2. **Beiträge → Alle Beiträge → Bearbeiten** oder **Beiträge → Erstellen** öffnen.
+3. Falls Classic Editor aktiv ist, den Beitrag ausdrücklich im **Block-Editor**
+   öffnen; gegebenenfalls unter **Einstellungen → Schreiben** den Editorwechsel
+   erlauben. Bestehende klassische Inhalte nicht pauschal konvertieren.
+4. Die gestaltete Titelzeile direkt anklicken und den Beitragstitel bearbeiten.
+   Im Text keine zusätzliche erste Überschrift als Kopie dieses Titels einfügen.
+5. Den Text darunter direkt bearbeiten und weitere Absätze, Überschriften, Listen
+   oder Bilder über die normalen Block-Werkzeuge hinzufügen. Bilder im Beitrag
+   über Bildblöcke auswählen oder ersetzen. Das **Beitragsbild** in der Seitenleiste
+   steuert weiterhin die bisherigen Beitragskarten; es ersetzt kein Bild im Text.
+6. Datum, Status, Kategorien, Auszug und Beitragsbild wie gewohnt in der
+   Beitrags-Seitenleiste pflegen. Die Datumsanzeige im Seitenrahmen folgt dem
+   ausgewählten Datum.
+7. **Entwurf speichern**, **Speichern** oder **Veröffentlichen** entsprechend dem
+   gewünschten Beitragsstatus verwenden. Über die WordPress-Vorschau auch die
+   öffentliche Darstellung auf Desktop und Handy kontrollieren.
+
+Kopfbild, Navigation, Zurück-Link, Datum und Footer dienen im Editor als Vorschau.
+Sie werden nicht als zusätzliche Blöcke in den Beitrag geschrieben und lassen
+sich beim Schreiben nicht versehentlich verändern. Der Beitragstitel bleibt
+das normale WordPress-Titelfeld. Für Beiträge ist er ausdrücklich sichtbar;
+das Ausblenden der zusätzlichen Titelzeile auf den drei umgestellten Seiten
+gilt weiterhin nur für diese Seiten.

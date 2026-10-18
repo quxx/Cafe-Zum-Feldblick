@@ -31,6 +31,92 @@ Text Domain: cafe-zum-feldblick
 
 /* From http://codex.wordpress.org/CSS */
 
+/* Native post title and content share single.php's Bootstrap reading column. */
+.editor-styles-wrapper.feldblick-post-editor {
+  --feldblick-post-column: none;
+  font-family: Jost, sans-serif !important;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #212529;
+  background: #f3ece5;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.editor-styles-wrapper.feldblick-post-editor::after {
+  content: none !important;
+  display: none !important;
+}
+.feldblick-post-editor .feldblick-post-header { position: relative; }
+.feldblick-post-editor .feldblick-post-footer { margin-top: auto; }
+.feldblick-post-editor .feldblick-post-header .navbar-absolute { top: 200px; }
+.feldblick-post-editor .feldblick-post-meta {
+  width: calc(100% - 24px);
+  padding-top: 80px;
+}
+.feldblick-post-editor .edit-post-visual-editor__post-title-wrapper {
+  margin: 0 !important;
+  padding: 0;
+}
+.feldblick-post-editor .editor-post-title,
+.feldblick-post-editor .is-root-container {
+  width: calc(100% - 48px);
+  max-width: var(--feldblick-post-column) !important;
+  margin-inline: auto;
+  padding: 0;
+}
+.feldblick-post-editor .editor-post-title { margin-block: 0; }
+.feldblick-post-editor .editor-post-title__input {
+  display: block;
+  font-family: inherit;
+  font-size: calc(1.375rem + 1.5vw);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #0a462b;
+  position: relative;
+  padding: 0 0 29px;
+  margin: 0 auto 29px;
+}
+.feldblick-post-editor .editor-post-title__input::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  top: auto;
+  width: 56px;
+  height: 0;
+  min-height: 0;
+  border-top: 4px solid #0a462b;
+}
+.feldblick-post-editor .is-root-container { padding-bottom: 80px; }
+.feldblick-post-editor .is-root-container > .wp-block {
+  max-width: none;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+.feldblick-post-editor .is-root-container > .wp-block-heading { margin-bottom: .5rem; }
+.feldblick-post-editor .wp-block-image img { max-width: 100%; height: auto; }
+.feldblick-post-editor .feldblick-post-header a,
+.feldblick-post-editor .feldblick-post-meta a,
+.feldblick-post-editor .feldblick-post-footer a { pointer-events: none; }
+@media (min-width: 576px) {
+  .editor-styles-wrapper.feldblick-post-editor { --feldblick-post-column: 516px; }
+}
+@media (min-width: 768px) {
+  .editor-styles-wrapper.feldblick-post-editor { --feldblick-post-column: 696px; }
+}
+@media (min-width: 992px) {
+  .editor-styles-wrapper.feldblick-post-editor { --feldblick-post-column: 936px; }
+}
+@media (min-width: 1200px) {
+  .editor-styles-wrapper.feldblick-post-editor { --feldblick-post-column: 1116px; }
+  .feldblick-post-editor .editor-post-title__input { font-size: 2.5rem; }
+}
+@media (min-width: 1400px) {
+  .editor-styles-wrapper.feldblick-post-editor { --feldblick-post-column: 1296px; }
+}
+
 /* Keep the legal pages' existing gutters and typography in both canvases. */
 .feldblick-legal-content.impressum,
 .feldblick-legal-content.datenschutz {

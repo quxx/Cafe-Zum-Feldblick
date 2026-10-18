@@ -50,7 +50,9 @@ add_filter( 'block_editor_settings_all', function ( $settings, $context ) {
 	$is_home = (int) $post->ID === (int) get_option( 'cafe_zum_feldblick_home_content_page', 0 );
 	$is_legal = (bool) get_post_meta( $post->ID, '_feldblick_legal_blocks', true )
 		&& in_array( get_page_template_slug( $post->ID ), array( 'impressum.php', 'datenschutz.php' ), true );
-	if ( $is_home || $is_legal ) {
+	$is_about = (bool) get_post_meta( $post->ID, '_feldblick_about_blocks', true )
+		&& get_page_template_slug( $post->ID ) === 'ueber-uns.php';
+	if ( $is_home || $is_legal || $is_about ) {
 		$settings['styles'][] = array(
 			'css' => '.edit-post-visual-editor__post-title-wrapper, .editor-post-title { display: none !important; }',
 		);

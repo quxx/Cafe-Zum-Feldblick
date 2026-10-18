@@ -12,7 +12,7 @@ Auch **Impressum und Datenschutz** sind jetzt als Block-Inhalte vorgesehen.
 Die zusätzliche Einrichtung auf Live steht unter
 [Impressum und Datenschutz umstellen](#9-impressum-und-datenschutz-umstellen).
 
-Im visuellen Block-Editor von Startseite, Impressum und Datenschutz ist die
+Im visuellen Block-Editor von Startseite, Über uns, Impressum und Datenschutz ist die
 zusätzliche WordPress-Titelzeile ausgeblendet. Die gestalteten Überschriften im
 Seiteninhalt bleiben bearbeitbar. Der interne Seitentitel bleibt für die
 Seitenverwaltung erhalten und lässt sich bei Bedarf unter **Seiten → Alle Seiten
@@ -47,6 +47,7 @@ Die folgenden Hauptschritte betreffen die **Startseite**. Die Unterseiten
 „Speisekarte“ und „Aktuelles“ werden nicht umgestellt. Die zusätzliche Umstellung
 von **Impressum und Datenschutz** steht in Abschnitt 9. Der **Beitragseditor**
 erhält die Darstellung des Beitragstemplates; siehe Abschnitt 10.
+Die **Über-uns-Seite** wird wie in Abschnitt 11 beschrieben eingerichtet.
 Ein neues Block-Theme oder ein zusätzliches Import-Plugin wird nicht benötigt.
 
 ## 1. Vor dem Rollout
@@ -402,3 +403,63 @@ sich beim Schreiben nicht versehentlich verändern. Der Beitragstitel bleibt
 das normale WordPress-Titelfeld. Für Beiträge ist er ausdrücklich sichtbar;
 das Ausblenden der zusätzlichen Titelzeile auf den drei umgestellten Seiten
 gilt weiterhin nur für diese Seiten.
+
+## 11. Über-uns-Seite als Blöcke einrichten
+
+Die bestehende Seite behält ihre ID, URL `/ueber-uns/`, ihren Status und das
+Template **Über Uns**. Vorstellungstexte, beide Fotos mit Polaroid-Rahmen und
+Bildunterschriften sowie die Überschriften und Texte für Unterstützung und
+Stellenangebote sind im vorhandenen Design direkt bearbeitbar. Kopfbereich,
+Footer und die bestehende GoFundMe-Spendenaktion erscheinen als geschützte
+Vorschauen. Die GoFundMe-Kampagne wird weiterhin über ihre bestehende Einbindung
+geladen; deren Zieladresse steht in `template-parts/about/donation.php`.
+
+### Zusätzliche Dateien übertragen
+
+- `functions.php` mit der Einbindung von `inc/about-content.php`.
+- `inc/about-content.php` und die aktuelle `inc/home-editor.php` vollständig.
+- `ueber-uns.php`, `assets/about-editor.js` und die aktuelle `style.css`.
+- `content/ueber-uns.html` mit den validierten Anfangsinhalten.
+- `template-parts/about/` vollständig: `legacy.php` und `donation.php`.
+- Die vorhandenen gemeinsamen Kopf-/Fußbereiche, `build/main.css`,
+  `assets/gofundme.js`, `assets/img/riss.svg` und beide vorhandenen Fotos behalten.
+
+### Schritte im Live-Backend
+
+1. Datenbank und Theme-Dateien sichern; die oben genannten Dateien vollständig
+   übertragen. Bis zur Einrichtung zeigt die Seite weiterhin ihre bisherigen
+   PHP-Inhalte aus der mitgelieferten `template-parts/about/legacy.php`.
+2. Die mitgelieferten Anfangsinhalte mit dem gewünschten Live-Stand vergleichen.
+   Wie bei den anderen Seiten stammt der vorbereitete Text aus dem Theme und
+   wird nicht aus abweichenden alten Server-Dateien ausgelesen.
+3. Unter **Seiten → Alle Seiten** die vorhandene **Über Uns** prüfen. Das
+   Seitentemplate muss **Über Uns** bleiben. Keine neue Ersatzseite anlegen.
+4. **Design → Über uns – Inhalte** öffnen. Bei der vorhandenen Seite einmal
+   **„Bisherige Inhalte als Blöcke übernehmen“** anklicken. Die Einrichtung
+   übernimmt Inhalte in diese Seite und aktiviert ihre Block-Ausgabe; ihre URL
+   und der Veröffentlichungsstatus bleiben bestehen.
+5. Über **„Über uns bearbeiten“** oder **Seiten → Über Uns → Bearbeiten** öffnen.
+   Falls erforderlich den bereits beschriebenen Wechsel zum Block-Editor erlauben.
+6. Texte und Überschriften an ihrer Position anklicken und bearbeiten. Ein Foto
+   über **Ersetzen** mit einem Bild aus der Live-Mediathek austauschen. Die
+   Bildunterschrift direkt unter dem jeweiligen Foto bearbeiten; den Bildblock
+   mit seiner Polaroid-Gestaltung beibehalten.
+7. Auch **„Ihr möchtet uns unterstützen?“**, **„Du möchtest mit uns arbeiten?“**
+   und die Bewerbungstexte einschließlich E-Mail-Link können direkt bearbeitet
+   werden. Das GoFundMe-Widget sowie Kopf- und Fußbereich bleiben geschützt.
+8. **Speichern / Aktualisieren**, anschließend WordPress- und Hoster-Cache leeren.
+9. Die öffentliche Seite auf Desktop und Handy prüfen: beide Fotos und
+   Bildunterschriften, Bild-/Text-Reihenfolge, Texte, Spendenaktion, E-Mail-Link,
+   Überschriften und Papierkanten. Den Editor erneut öffnen und die gespeicherten
+   Änderungen kontrollieren. Eine zusätzliche erste Seitenüberschrift ist nicht nötig.
+10. **Einstellungen → Lesen**, Permalinks und Navigation unverändert lassen.
+
+Eine erneut aufgerufene Einrichtung überschreibt keine schon eingerichtete
+Seite. Bei vorhandenen Editor-Inhalten auf einer noch nicht umgestellten Seite
+meldet der Button stattdessen, dass nichts geändert wurde. Solche Inhalte vor
+der Umstellung sichern und abgleichen, statt sie ungeprüft zu löschen.
+
+Die Einrichtung ist lokal in Studio erfolgt; sie muss auf Live separat ausgeführt
+werden. Spätere Bearbeitungen liegen in der Live-Datenbank und werden nicht mit
+einem Theme-Update übertragen. Für eine vollständige Rücknahme die gesicherte
+Theme-Version wiederherstellen; gespeicherte Block-Inhalte bleiben dabei erhalten.

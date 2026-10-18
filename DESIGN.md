@@ -25,12 +25,13 @@ zusätzlich als vollständige Textseiten mit bearbeitbaren Überschriften,
 Absätzen und Listen verfügbar. Ihre bisherigen Templates, URLs, Texte,
 Sprungmarken und die cremefarbene Gestaltung mit grünen Überschriften bleiben
 erhalten. Vor der ausdrücklichen Einrichtung zeigen sie die bisherigen
-PHP-Inhalte. Andere Unterseiten gehören nicht zu dieser Umstellung.
+PHP-Inhalte. Auch „Über uns“ ist als gestaltete Block-Seite vorgesehen;
+die weiteren Unterseiten behalten ihre bisherige Ausgabe.
 
 Fehlt die Inhaltsseite oder eine Gruppe, erscheint der bisherige PHP-Inhalt als
 Fallback. Die Inhaltsseite wird nicht als statische Homepage eingestellt.
 
-Auf Startseite, Impressum und Datenschutz blendet der visuelle Block-Editor die
+Auf Startseite, Über uns, Impressum und Datenschutz blendet der visuelle Block-Editor die
 zusätzliche WordPress-Titelzeile aus. Die gestalteten Inhaltsüberschriften bleiben
 sichtbar und bearbeitbar; der Seitentitel bleibt als Verwaltungsangabe erhalten.
 
@@ -44,3 +45,10 @@ WordPress-Titel und die normalen Inhaltsblöcke bleiben direkt bearbeitbar.
 Kopfbereich, Datumsanzeige und Footer werden als geschützte Editor-Vorschau
 außerhalb des gespeicherten Inhalts eingefügt. Es erfolgt keine Umwandlung
 bestehender Beiträge; die öffentliche PHP-Ausgabe bleibt bestehen.
+
+Die Über-uns-Seite behält die beiden gedrehten Polaroid-Fotos, ihre Beschriftung,
+die abwechselnden Bild-/Text-Spalten und die Reihenfolge auf Mobilgeräten.
+Vorstellung, Unterstützung und Stellenangebote werden als normale Inhaltsblöcke
+gepflegt; die GoFundMe-Spendenaktion bleibt dynamisch und geschützt. Papierkanten,
+Farben, Schriften und Abstände folgen der bisherigen PHP-Seite. Der Editor zeigt
+dieselbe Seite mit geschütztem Kopf- und Fußbereich an.

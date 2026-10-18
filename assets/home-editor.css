@@ -1,0 +1,142 @@
+/* Only loaded inside the homepage's editing canvas, after the real theme CSS. */
+.editor-styles-wrapper {
+  font-family: Jost, sans-serif !important;
+  color: #212529;
+  background: #f3ece5;
+  padding: 0 !important;
+}
+.editor-styles-wrapper .is-root-container {
+  max-width: none !important;
+  padding: 0 !important;
+}
+.editor-styles-wrapper .is-root-container > .wp-block {
+  max-width: none !important;
+  width: 100%;
+  margin: 0;
+}
+.editor-styles-wrapper .wp-block-group > .block-editor-inner-blocks > .block-editor-block-list__layout > .wp-block {
+  max-width: none;
+}
+.editor-styles-wrapper .feldblick-editor-welcome,
+.editor-styles-wrapper .feldblick-editor-contact {
+  text-align: center;
+}
+.editor-styles-wrapper .feldblick-home-editable .wp-block-paragraph {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  max-width: none !important;
+  width: 100%;
+}
+/* RichText's placeholder minimum height must not stretch the decorative line. */
+.editor-styles-wrapper .feldblick-home-editable h1::before {
+  top: auto;
+  bottom: 0;
+  height: 0;
+  min-height: 0;
+}
+.editor-styles-wrapper .feldblick-home-editable h1 {
+  max-width: none !important;
+}
+.editor-styles-wrapper .feldblick-editor-menu > .wp-block-group__inner-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+@media (max-width: 1399px) {
+  .editor-styles-wrapper .feldblick-editor-menu > .wp-block-group__inner-container { max-width: 1140px; }
+}
+@media (max-width: 1199px) {
+  .editor-styles-wrapper .feldblick-editor-menu > .wp-block-group__inner-container { max-width: 960px; }
+}
+@media (max-width: 991px) {
+  .editor-styles-wrapper .feldblick-editor-menu > .wp-block-group__inner-container { max-width: 720px; }
+}
+@media (max-width: 767px) {
+  .editor-styles-wrapper .feldblick-editor-menu > .wp-block-group__inner-container { max-width: 540px; }
+}
+.editor-styles-wrapper .feldblick-editor-welcome .wp-block-paragraph,
+.editor-styles-wrapper .feldblick-editor-contact .wp-block-paragraph {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  max-width: none !important;
+  width: 100%;
+}
+.editor-styles-wrapper .feldblick-editor-welcome .brand {
+  margin-top: 0;
+  margin-bottom: 4rem;
+}
+.editor-styles-wrapper .feldblick-home-editable .wp-block-image {
+  margin: 0;
+}
+.editor-styles-wrapper .feldblick-editor-strip {
+  position: relative;
+  padding: 0;
+  display: block;
+}
+.editor-styles-wrapper .feldblick-editor-strip > .wp-block-group__inner-container,
+.editor-styles-wrapper .feldblick-editor-strip > .block-editor-inner-blocks > .block-editor-block-list__layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  width: 100%;
+}
+.editor-styles-wrapper .feldblick-editor-strip > .wp-block-image,
+.editor-styles-wrapper .feldblick-editor-strip > .wp-block-group__inner-container > .wp-block-image,
+.editor-styles-wrapper .feldblick-editor-strip > .block-editor-inner-blocks > .block-editor-block-list__layout > .wp-block-image {
+  flex: 0 0 33.333333%;
+  width: 33.333333% !important;
+  max-width: 33.333333%;
+  margin: 0;
+}
+.editor-styles-wrapper .feldblick-editor-strip figure {
+  width: 100% !important;
+  margin: 0;
+}
+.editor-styles-wrapper .feldblick-editor-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.editor-styles-wrapper .feldblick-editor-strip::before,
+.editor-styles-wrapper .feldblick-editor-strip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30px;
+  z-index: 2;
+  background: #f3ece5;
+  mask: url('img/riss.svg') center / cover;
+  pointer-events: none;
+}
+.editor-styles-wrapper .feldblick-editor-strip::before { top: -1px; }
+.editor-styles-wrapper .feldblick-editor-strip::after { bottom: -1px; transform: rotate(180deg); }
+.editor-styles-wrapper .feldblick-preview-top { position: relative; }
+.editor-styles-wrapper .feldblick-preview-top #home { min-height: 400px; }
+.editor-styles-wrapper .feldblick-preview-top .parallax-video {
+  position: absolute;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+.editor-styles-wrapper .feldblick-home-preview { margin: 0; max-width: none !important; width: 100%; }
+.editor-styles-wrapper .feldblick-home-preview .components-disabled { opacity: 1; }
+.editor-styles-wrapper .feldblick-home-preview a { pointer-events: none; }
+@media (max-width: 575px) {
+  .editor-styles-wrapper .feldblick-editor-strip > .wp-block-image,
+  .editor-styles-wrapper .feldblick-editor-strip > .wp-block-group__inner-container > .wp-block-image,
+  .editor-styles-wrapper .feldblick-editor-strip > .block-editor-inner-blocks > .block-editor-block-list__layout > .wp-block-image {
+    flex-basis: 100%;
+    width: 100% !important;
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editor-styles-wrapper *, .editor-styles-wrapper *::before, .editor-styles-wrapper *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

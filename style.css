@@ -14,7 +14,20 @@ Tags: custom-background, custom-colors, featured-images, flexible-header, microf
 Text Domain: cafe-zum-feldblick
 */
 
-/* Don't overwrite this file. Compile "/assets/main.scss" to "/build/main.css" */
+/* Existing styles are compiled from assets/main.scss. Homepage block adjustments follow. */
+
+/* Preserve the original image columns and logo spacing with core image blocks. */
+.feldblick-home-editable .wp-block-image {
+  margin: 0;
+}
+.feldblick-home-editable .wp-block-image img {
+  max-width: 100%;
+  vertical-align: middle;
+}
+.feldblick-home-editable .brand {
+  position: relative;
+  z-index: 2;
+}
 
 /* From http://codex.wordpress.org/CSS */
 

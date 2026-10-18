@@ -1,5 +1,8 @@
 <?php
 
+require_once __DIR__ . '/inc/home-content.php';
+require_once __DIR__ . '/inc/home-editor.php';
+
 
 
 /**

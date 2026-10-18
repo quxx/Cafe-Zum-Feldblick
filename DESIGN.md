@@ -13,9 +13,26 @@ Footer an ihrer Position. Sie verwenden dieselben PHP-Teilvorlagen wie die
 öffentliche Website. Das PHP-Template rendert nur die bearbeitbaren Kinder der
 sieben Gruppen; Vorschau-Blöcke liefern auf der öffentlichen Startseite kein HTML.
 
+Das Video läuft auch im Startseiten-Editor stumm in Schleife. Seine feste
+Positionierung und Höhe von `100svh` beziehen sich auf das Editorfenster; die
+Seiteninhalte scrollen darüber. Eine eigene Stapelebene hält es hinter den
+bearbeitbaren Inhalten. Bei reduzierter Bewegung bleibt die Wiedergabe pausiert.
+
 Die eigentlichen Speisekarteneinträge bleiben in Pods/PHP. Beiträge,
 Beitragsübersicht und Vorschauen bleiben unverändert. Video, Öffnungszeiten,
-Navigation, Footer und Unterseiten gehören nicht zu diesem ersten Schritt.
+Navigation und Footer bleiben PHP-Ausgabe. Impressum und Datenschutz sind
+zusätzlich als vollständige Textseiten mit bearbeitbaren Überschriften,
+Absätzen und Listen verfügbar. Ihre bisherigen Templates, URLs, Texte,
+Sprungmarken und die cremefarbene Gestaltung mit grünen Überschriften bleiben
+erhalten. Vor der ausdrücklichen Einrichtung zeigen sie die bisherigen
+PHP-Inhalte. Andere Unterseiten gehören nicht zu dieser Umstellung.
 
 Fehlt die Inhaltsseite oder eine Gruppe, erscheint der bisherige PHP-Inhalt als
 Fallback. Die Inhaltsseite wird nicht als statische Homepage eingestellt.
+
+Auf Startseite, Impressum und Datenschutz blendet der visuelle Block-Editor die
+zusätzliche WordPress-Titelzeile aus. Die gestalteten Inhaltsüberschriften bleiben
+sichtbar und bearbeitbar; der Seitentitel bleibt als Verwaltungsangabe erhalten.
+
+Die Startseiten-Vorschau endet direkt nach dem Footer. Der zusätzliche
+Gutenberg-Schreibraum von `40vh` nach dem Dokument wird dort ausgeblendet.

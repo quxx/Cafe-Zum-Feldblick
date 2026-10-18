@@ -30,8 +30,6 @@ add_action( 'init', function () {
 			}
 			if ( $kind === 'top' ) {
 				$html = str_replace( '<video id="hero-video"', '<video id="hero-video" src="' . esc_url( get_template_directory_uri() . '/assets/hls_multi/muted.mp4' ) . '" poster="' . esc_url( get_template_directory_uri() . '/assets/img/fahrradcafe-1.jpg' ) . '"', $html );
-				$html = preg_replace( '/\sautoplay\b/', '', $html );
-				$html = str_replace( 'preload="auto"', 'preload="none"', $html );
 				$html = str_replace( 'navbar-absolute ', 'navbar-absolute isFront ', $html );
 			}
 			return '<div class="feldblick-preview-content feldblick-preview-' . esc_attr( $kind ) . '">' . $html . '</div>';
@@ -44,3 +42,18 @@ add_action( 'after_setup_theme', function () {
 		add_editor_style( array( 'style.css', 'build/main.css', 'assets/home-editor.css' ) );
 	}
 }, 20 );
+
+/** The designed pages already contain their own editable headings. */
+add_filter( 'block_editor_settings_all', function ( $settings, $context ) {
+	$post = $context->post ?? null;
+	if ( ! $post || $post->post_type !== 'page' ) return $settings;
+	$is_home = (int) $post->ID === (int) get_option( 'cafe_zum_feldblick_home_content_page', 0 );
+	$is_legal = (bool) get_post_meta( $post->ID, '_feldblick_legal_blocks', true )
+		&& in_array( get_page_template_slug( $post->ID ), array( 'impressum.php', 'datenschutz.php' ), true );
+	if ( $is_home || $is_legal ) {
+		$settings['styles'][] = array(
+			'css' => '.edit-post-visual-editor__post-title-wrapper, .editor-post-title { display: none !important; }',
+		);
+	}
+	return $settings;
+}, 20, 2 );

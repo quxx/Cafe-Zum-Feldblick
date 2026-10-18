@@ -31,6 +31,48 @@ Text Domain: cafe-zum-feldblick
 
 /* From http://codex.wordpress.org/CSS */
 
+/* Keep the legal pages' existing gutters and typography in both canvases. */
+.feldblick-legal-content.impressum,
+.feldblick-legal-content.datenschutz {
+  padding-inline: calc(8rem + 12px);
+}
+.feldblick-legal-content > *,
+.feldblick-legal-content > .wp-block-group__inner-container > * {
+  margin-block-start: 0;
+}
+.feldblick-legal-content .wp-block-spacer.feldblick-legal-spacer {
+  height: 24px !important;
+}
+.editor-styles-wrapper:has(.feldblick-legal-content) {
+  background: #f3ece5;
+  font-family: Jost, sans-serif;
+  padding: 0;
+}
+.editor-styles-wrapper .feldblick-legal-content,
+.editor-styles-wrapper .feldblick-legal-content .wp-block {
+  max-width: none;
+}
+.editor-styles-wrapper .feldblick-legal-content {
+  font-family: Jost, sans-serif !important;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #212529;
+}
+.editor-styles-wrapper .feldblick-legal-content h1::before {
+  top: auto;
+  bottom: 0;
+  height: 0;
+  min-height: 0;
+}
+@media (max-width: 991.98px) {
+  .feldblick-legal-content.impressum,
+  .feldblick-legal-content.datenschutz { padding-inline: calc(4rem + 12px); }
+}
+@media (max-width: 767.98px) {
+  .feldblick-legal-content.impressum,
+  .feldblick-legal-content.datenschutz { padding-inline: 12px; }
+}
+
 .alignnone {
   margin: 5px 20px 20px 0;
 }

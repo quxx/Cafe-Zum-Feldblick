@@ -25,8 +25,11 @@ Video, Navigation, Öffnungszeiten, Beitragskarten, Speisekartenauszug,
 Kontaktbutton und Footer erscheinen als gesperrte Vorschauen. Ihre Ausgabe
 stammt aus denselben PHP-Teilvorlagen wie auf der öffentlichen Website. Der
 öffentliche Link der Inhaltsseite führt zur Startseite; die Quelle wird nicht
-zusätzlich als separate öffentliche Seite ausgegeben. Animationen, Videowiedergabe
-und Navigation bleiben im Editor bewusst ohne ihre normalen Interaktionen.
+zusätzlich als separate öffentliche Seite ausgegeben. Das vorhandene Video läuft
+im Editor stumm in Schleife und bleibt mit `position: fixed` im Hintergrund des
+Editorfensters stehen, während die Inhalte darüber scrollen. Bei aktivierter
+Systemeinstellung für reduzierte Bewegung pausiert es. Navigation und sonstige
+Website-Interaktionen bleiben in der geschützten Vorschau deaktiviert.
 
 Die eigentlichen Speisekarteneinträge und Beitragskarten werden weiterhin vom
 bisherigen PHP-Code erzeugt. Beiträge behalten Inhalt, Editor und Ausgabe.

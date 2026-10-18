@@ -8,6 +8,27 @@ weiterhin mit dem vorhandenen PHP-Code ausgegeben.
 Diese Anleitung beschreibt den späteren Rollout auf die Live-Website. Sie führt
 selbst keine Übertragung aus. Stand: 18. Oktober 2026.
 
+Auch **Impressum und Datenschutz** sind jetzt als Block-Inhalte vorgesehen.
+Die zusätzliche Einrichtung auf Live steht unter
+[Impressum und Datenschutz umstellen](#9-impressum-und-datenschutz-umstellen).
+
+Im visuellen Block-Editor von Startseite, Impressum und Datenschutz ist die
+zusätzliche WordPress-Titelzeile ausgeblendet. Die gestalteten Überschriften im
+Seiteninhalt bleiben bearbeitbar. Der interne Seitentitel bleibt für die
+Seitenverwaltung erhalten und lässt sich bei Bedarf unter **Seiten → Alle Seiten
+→ Schnellbearbeitung → Titel** ändern. Dafür ist keine Backend-Einstellung nötig;
+die Änderung wird mit `inc/home-editor.php` ausgerollt. Danach den Editor neu laden.
+
+Das Startseiten-Video läuft auch in der Editoransicht stumm in Schleife und bleibt
+beim Scrollen mit `position: fixed` im Hintergrund. Dafür werden die vorhandene
+Datei `assets/hls_multi/muted.mp4`, `inc/home-editor.php` und beide Dateien
+`assets/home-editor.js` / `assets/home-editor.css` benötigt. Bei aktivierter
+Systemeinstellung für reduzierte Bewegung pausiert die Editor-Wiedergabe.
+Im WP-Admin ist dafür keine zusätzliche Einstellung nötig.
+
+Die Startseiten-Editoransicht endet direkt nach dem Footer; der zusätzliche
+WordPress-Leerraum am Dokumentende wird über `assets/home-editor.css` entfernt.
+
 ## Was im Editor bearbeitet werden kann
 
 | Bereich auf der Startseite | Pflege |
@@ -22,8 +43,10 @@ selbst keine Übertragung aus. Stand: 18. Oktober 2026.
 | Öffnungszeiten | Weiterhin über den vorhandenen Pods-Bereich |
 | Video, Navigation, Footer und Kontaktbutton | Bestehende Theme-Ausgabe; gesperrte Vorschau im Editor |
 
-Die Änderungen betreffen die **Startseite**. Die Unterseiten „Speisekarte“ und
-„Aktuelles“ sowie der Editor vorhandener Beiträge werden nicht umgestellt.
+Die folgenden Hauptschritte betreffen die **Startseite**. Die Unterseiten
+„Speisekarte“ und „Aktuelles“ sowie der Editor vorhandener Beiträge werden nicht
+umgestellt. Die zusätzliche Umstellung von **Impressum und Datenschutz** steht
+in Abschnitt 9.
 Ein neues Block-Theme oder ein zusätzliches Import-Plugin wird nicht benötigt.
 
 ## 1. Vor dem Rollout
@@ -251,3 +274,81 @@ Die Zuordnung der hier verwendeten Inhaltsquelle erledigt dagegen das Theme
 
 Weitere Angaben zur Umsetzung und zu den lokalen Prüfungen stehen in
 [STARTSEITEN-INHALTE.md](STARTSEITEN-INHALTE.md).
+
+## 9. Impressum und Datenschutz umstellen
+
+Beide bestehenden Seiten behalten Seiten-ID, URL, Veröffentlichungsstatus und
+ihre Templates **Impressum** beziehungsweise **Datenschutz**. Überschriften,
+Absätze, Links und auch verschachtelte Listen werden im normalen Block-Editor
+bearbeitbar. Die Inhaltsübersicht der Datenschutzerklärung verlinkt weiterhin
+auf die vorhandenen Sprungmarken. Der bisherige Wortlaut wird technisch
+übernommen; es erfolgt keine rechtliche Überarbeitung oder Aktualisierung des
+angegebenen Stands der Datenschutzerklärung.
+
+### Zusätzliche Dateien auf den Server übertragen
+
+Zusammen mit den oben genannten Theme-Dateien vollständig übertragen:
+
+| Datei / Verzeichnis | Zweck |
+| --- | --- |
+| `functions.php` | Lädt zusätzlich die Einrichtung der Rechtstext-Seiten |
+| `inc/legal-content.php` | Sichere Einrichtung, Editor-Styles und Ausgabe |
+| `impressum.php`, `datenschutz.php` | Bestehende Templates mit Block-Ausgabe nach Einrichtung |
+| `content/impressum.html`, `content/datenschutz.html` | Validierte Anfangsinhalte als Blöcke |
+| `template-parts/legal/` vollständig | Bisherige PHP-Seiten als Ausgabe vor der Einrichtung |
+| `style.css` | Seitenränder und Darstellung im Frontend und Editor |
+
+Vor der Einrichtung die vorbereiteten Texte mit den bisher auf dem Server
+angezeigten Rechtstexten vergleichen. Der Button verwendet die mitgelieferten
+HTML-Dateien; er liest keine abweichenden Texte aus der alten Server-PHP-Datei.
+Bei Abweichungen zuerst die gewünschten Texte abgleichen, damit keine neueren
+Live-Texte durch einen älteren Stand ersetzt werden.
+
+### Alle nötigen Schritte im Live-Backend
+
+1. Datenbank und Theme-Dateien sichern, dann die Dateien vollständig übertragen.
+2. **Seiten → Alle Seiten** öffnen. Die vorhandenen Seiten **Impressum** und
+   **Datenschutz** müssen bestehen bleiben; keine Ersatzseiten anlegen.
+3. Bei beiden Seiten in den Seiteneinstellungen unter **Template** prüfen:
+   Impressum verwendet **Impressum**, Datenschutz verwendet **Datenschutz**.
+   Diese Zuordnung beibehalten. Nicht auf „Standard-Template“ wechseln.
+4. **Design → Rechtstexte als Blöcke** öffnen. Die vorhandenen Seiten werden
+   mit Titel und ihrer jeweiligen Seiten-ID aufgelistet. Fehlt eine Seite,
+   ihre Template-Zuordnung in Schritt 3 prüfen.
+5. Beim **Impressum** einmal **„Bisherigen Text als Blöcke übernehmen“** anklicken.
+6. Bei **Datenschutz** ebenfalls einmal **„Bisherigen Text als Blöcke übernehmen“**
+   anklicken. Die Einrichtung füllt jeweils die bestehende Seite und aktiviert
+   deren Block-Ausgabe. Sie veröffentlicht keine neuen Seiten und ändert keine URLs.
+7. Jeweils über **„Seite bearbeiten“** den Block-Editor öffnen. Alternativ
+   **Seiten → Impressum / Datenschutz → Bearbeiten** verwenden. Erzwingt ein
+   Plugin den klassischen Editor, den oben beschriebenen Editorwechsel zulassen.
+8. Überschriften, Texte und Listen direkt bearbeiten. Die erste Überschrift
+   ist bereits im Inhalt enthalten; keine zweite Seitenüberschrift hinzufügen.
+   Die Sprungmarken der Datenschutz-Überschriften unter **Erweitert → HTML-Anker**
+   erhalten. Bei einer Änderung dieser Anker auch die Links in der
+   Inhaltsübersicht entsprechend anpassen.
+9. **Speichern / Aktualisieren** anklicken. Den WP-Fastest-Cache und gegebenenfalls
+   Hoster-Cache leeren.
+10. `/impressum/` und `/datenschutz/` abgemeldet auf Desktop und Handy öffnen.
+    Texte, Schrift, Seitenränder, Footer-Links und die Sprünge aus der
+    Datenschutz-Inhaltsübersicht kontrollieren. Anschließend den Editor erneut
+    öffnen und die gespeicherten Inhalte prüfen.
+11. **Einstellungen → Datenschutz:** Falls bereits eine Datenschutzseite
+    zugeordnet ist, diese Zuordnung beibehalten. Da dieselbe Seite weiterverwendet
+    wird, ist keine neue Auswahl erforderlich. Auch **Einstellungen → Lesen**,
+    Permalinks und Navigation bleiben unverändert.
+
+**Schutz vorhandener Inhalte:** Enthält eine noch nicht umgestellte Seite bereits
+Editor-Inhalte, verweigert der Button die Übernahme und meldet, dass nichts
+geändert wurde. Diese Inhalte nicht einfach löschen: zuerst sichern und mit
+dem bisherigen PHP-Text abgleichen. Eine bereits eingerichtete Seite zeigt
+statt des Einrichtungsbuttons **„Seite bearbeiten“**; ihre Bearbeitungen werden
+bei erneuter Einrichtung nicht überschrieben.
+
+Die Einrichtung wurde lokal in Studio auf den vorhandenen Seiten durchgeführt.
+Auf Live müssen die Schritte separat erfolgen; lokale Seiten-IDs nicht übernehmen.
+Spätere Textänderungen liegen in der Datenbank und werden durch Theme-Updates
+weder übertragen noch überschrieben. Weitere Textpflege erfolgt direkt unter
+**Seiten**. Wird der ganze Rollout zurückgenommen, die gesicherte frühere
+Theme-Version wiederherstellen: Sie zeigt wieder ihre bisherigen PHP-Rechtstexte.
+Die gespeicherten Block-Inhalte bleiben dabei in der Datenbank erhalten.

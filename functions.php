@@ -1,16 +1,12 @@
 <?php
 
-
-
-/**
- * Include Theme Customizer.
- *
- * @since v1.0
- */
-$theme_customizer = __DIR__ . '/inc/customizer.php';
-if (is_readable($theme_customizer)) {
-	require_once $theme_customizer;
-}
+require_once __DIR__ . '/inc/page-blocks.php';
+require_once __DIR__ . '/inc/home-content.php';
+require_once __DIR__ . '/inc/home-editor.php';
+require_once __DIR__ . '/inc/legal-content.php';
+require_once __DIR__ . '/inc/post-editor.php';
+require_once __DIR__ . '/inc/about-content.php';
+require_once __DIR__ . '/inc/contact-content.php';
 
 if (! function_exists('cafe_zum_feldblick_setup_theme')) {
 	/**
@@ -109,49 +105,6 @@ if (! function_exists('wp_body_open')) {
 	}
 }
 
-if (! function_exists('cafe_zum_feldblick_add_user_fields')) {
-	/**
-	 * Add new User fields to Userprofile:
-	 * get_user_meta( $user->ID, 'facebook_profile', true );
-	 *
-	 * @since v1.0
-	 *
-	 * @param array $fields User fields.
-	 *
-	 * @return array
-	 */
-	function cafe_zum_feldblick_add_user_fields($fields)
-	{
-		// Add new fields.
-		$fields['facebook_profile'] = 'Facebook URL';
-		$fields['twitter_profile']  = 'Twitter URL';
-		$fields['linkedin_profile'] = 'LinkedIn URL';
-		$fields['xing_profile']     = 'Xing URL';
-		$fields['github_profile']   = 'GitHub URL';
-
-		return $fields;
-	}
-	add_filter('user_contactmethods', 'cafe_zum_feldblick_add_user_fields');
-}
-
-/**
- * Test if a page is a blog page.
- * if ( is_blog() ) { ... }
- *
- * @since v1.0
- *
- * @global WP_Post $post Global post object.
- *
- * @return bool
- */
-function is_blog()
-{
-	global $post;
-	$posttype = get_post_type($post);
-
-	return ((is_archive() || is_author() || is_category() || is_home() || is_single() || (is_tag() && ('post' === $posttype))) ? true : false);
-}
-
 /**
  * Disable comments for Media (Image-Post, Jetpack-Carousel, etc.)
  *
@@ -188,8 +141,6 @@ function cafe_zum_feldblick_custom_edit_post_link($link)
 	return str_replace('class="post-edit-link"', 'class="post-edit-link badge bg-primary"', $link);
 }
 add_filter('edit_post_link', 'cafe_zum_feldblick_custom_edit_post_link');
-// Remove p tags from category description
-remove_filter('the_content', 'wpautop');
 
 /**
  * Style Edit buttons as badges: https://getbootstrap.com/docs/5.0/components/badge
@@ -218,113 +169,6 @@ function cafe_zum_feldblick_oembed_filter($html)
 	return '<div class="ratio ratio-16x9">' . $html . '</div>';
 }
 add_filter('embed_oembed_html', 'cafe_zum_feldblick_oembed_filter', 10);
-
-if (! function_exists('cafe_zum_feldblick_content_nav')) {
-	/**
-	 * Display a navigation to next/previous pages when applicable.
-	 *
-	 * @since v1.0
-	 *
-	 * @param string $nav_id Navigation ID.
-	 */
-	function cafe_zum_feldblick_content_nav($nav_id)
-	{
-		global $wp_query;
-
-		if ($wp_query->max_num_pages > 1) {
-?>
-			<div id="<?php echo esc_attr($nav_id); ?>" class="d-flex mb-4 justify-content-between">
-				<div><?php next_posts_link('<span aria-hidden="true">&larr;</span> ' . esc_html__('Older posts', 'cafe-zum-feldblick')); ?></div>
-				<div><?php previous_posts_link(esc_html__('Newer posts', 'cafe-zum-feldblick') . ' <span aria-hidden="true">&rarr;</span>'); ?></div>
-			</div><!-- /.d-flex -->
-			<?php
-		} else {
-			echo '<div class="clearfix"></div>';
-		}
-	}
-
-	/**
-	 * Add Class.
-	 *
-	 * @since v1.0
-	 *
-	 * @return string
-	 */
-	function posts_link_attributes()
-	{
-		return 'class="btn btn-secondary btn-lg"';
-	}
-	add_filter('next_posts_link_attributes', 'posts_link_attributes');
-	add_filter('previous_posts_link_attributes', 'posts_link_attributes');
-}
-
-/**
- * Init Widget areas in Sidebar.
- *
- * @since v1.0
- *
- * @return void
- */
-function cafe_zum_feldblick_widgets_init()
-{
-	// Area 1.
-	register_sidebar(
-		array(
-			'name'          => 'Primary Widget Area (Sidebar)',
-			'id'            => 'primary_widget_area',
-			'before_widget' => '',
-			'after_widget'  => '',
-			'before_title'  => '<h3 class="widget-title">',
-			'after_title'   => '</h3>',
-		)
-	);
-
-	// Area 2.
-	register_sidebar(
-		array(
-			'name'          => 'Secondary Widget Area (Header Navigation)',
-			'id'            => 'secondary_widget_area',
-			'before_widget' => '',
-			'after_widget'  => '',
-			'before_title'  => '<h3 class="widget-title">',
-			'after_title'   => '</h3>',
-		)
-	);
-
-	// Area 3.
-	register_sidebar(
-		array(
-			'name'          => 'Third Widget Area (Footer)',
-			'id'            => 'third_widget_area',
-			'before_widget' => '',
-			'after_widget'  => '',
-			'before_title'  => '<h3 class="widget-title">',
-			'after_title'   => '</h3>',
-		)
-	);
-}
-add_action('widgets_init', 'cafe_zum_feldblick_widgets_init');
-
-if (! function_exists('cafe_zum_feldblick_article_posted_on')) {
-	/**
-	 * "Theme posted on" pattern.
-	 *
-	 * @since v1.0
-	 */
-	function cafe_zum_feldblick_article_posted_on()
-	{
-		printf(
-			wp_kses_post(__('<span class="sep">Posted on </span><a href="%1$s" title="%2$s" rel="bookmark"><time class="entry-date" datetime="%3$s">%4$s</time></a><span class="by-author"> <span class="sep"> by </span> <span class="author-meta vcard"><a class="url fn n" href="%5$s" title="%6$s" rel="author">%7$s</a></span></span>', 'cafe-zum-feldblick')),
-			esc_url(get_the_permalink()),
-			esc_attr(get_the_date() . ' - ' . get_the_time()),
-			esc_attr(get_the_date('c')),
-			esc_html(get_the_date() . ' - ' . get_the_time()),
-			esc_url(get_author_posts_url((int) get_the_author_meta('ID'))),
-			sprintf(esc_attr__('View all posts by %s', 'cafe-zum-feldblick'), get_the_author()),
-			get_the_author()
-		);
-	}
-}
 
 /**
  * Template for Password protected post form.
@@ -533,33 +377,6 @@ if (! function_exists('cafe_zum_feldblick_comment')) {
 	add_filter('comment_form_defaults', 'cafe_zum_feldblick_custom_commentform');
 }
 
-if (function_exists('register_nav_menus')) {
-	/**
-	 * Nav menus.
-	 *
-	 * @since v1.0
-	 *
-	 * @return void
-	 */
-	register_nav_menus(
-		array(
-			'main-menu'   => 'Main Navigation Menu',
-			'footer-menu' => 'Footer Menu',
-		)
-	);
-}
-
-// Custom Nav Walker: wp_bootstrap_navwalker().
-$custom_walker = __DIR__ . '/inc/wp-bootstrap-navwalker.php';
-if (is_readable($custom_walker)) {
-	require_once $custom_walker;
-}
-
-$custom_walker_footer = __DIR__ . '/inc/wp-bootstrap-navwalker-footer.php';
-if (is_readable($custom_walker_footer)) {
-	require_once $custom_walker_footer;
-}
-
 /**
  * Loading All CSS Stylesheets and Javascript Files.
  *
@@ -645,75 +462,22 @@ add_filter(
 	'mod_contact7_form_title'
 );
 
-// Add the custom columns to the book post type:
-add_filter('manage_speise_posts_columns', 'set_custom_edit_speise_columns');
-function set_custom_edit_speise_columns($columns)
-{
-	unset($columns['author']);
-	$columns['beschreibung'] = __('Beschreibung', 'your_text_domain');
-	$columns['preis'] = __('Preis', 'your_text_domain');
-
-	return $columns;
-}
-
-// Add the data to the custom columns for the book post type:
-add_action('manage_speise_posts_custom_column', 'custom_speise_column', 10, 2);
-function custom_speise_column($column, $post_id)
-{
-	switch ($column) {
-
-		case 'beschreibung':
-			$terms = get_the_term_list($post_id, 'beschreibung', '', ',', '');
-			if (is_string($terms))
-				echo $terms;
-			else
-				_e('Unable to get author(s)', 'your_text_domain');
-			break;
-
-		case 'preis':
-			echo get_post_meta($post_id, 'preis', true);
-			break;
-	}
-}
-
 function my_excerpt_length($length)
 {
 	return 30;
 }
 add_filter('excerpt_length', 'my_excerpt_length');
 
-function create_page($title_of_the_page, $content, $theme, $parent_id = NULL)
-{
-	$objPage = get_page_by_title($title_of_the_page, 'OBJECT', 'page');
-	if (! empty($objPage)) {
-		// echo "Page already exists:" . $title_of_the_page . "<br/>";
-		return $objPage->ID;
-	}
-
-	$page_id = wp_insert_post(
-		array(
-			'comment_status' => 'close',
-			'ping_status'    => 'close',
-			'post_author'    => 1,
-			'post_title'     => ucwords($title_of_the_page),
-			'post_name'      => strtolower(str_replace(' ', '-', trim($title_of_the_page))),
-			'post_status'    => 'publish',
-			'post_content'   => $content,
-			'post_type'      => 'page',
-			'post_parent'    =>  $parent_id, //'id_of_the_parent_page_if_it_available'
-			'page_template'  => $theme
-		)
-	);
-	// echo "Created page_id=" . $page_id . " for page '" . $title_of_the_page . "'<br/>";
-	return $page_id;
-}
-
 function enqueue_hls_video_script()
 {
-	// HLS.js von CDN einbinden
+	// Only the homepage has #hero-video.
+	if (! is_front_page()) {
+		return;
+	}
+	// Pinned: @latest would change the player without a deploy.
 	wp_enqueue_script(
 		'hls-js',
-		'https://cdn.jsdelivr.net/npm/hls.js@latest',
+		'https://cdn.jsdelivr.net/npm/hls.js@1.7.5',
 		array(),
 		null,
 		true
@@ -911,33 +675,16 @@ function custom_columns_content_oeffnungszeit($column, $post_id)
 	}
 }
 
-create_page('Impressum', '', 'impressum.php');
-create_page('Aktuelles', '', 'posts.php');
-create_page('Kontakt', '', 'kontakt.php');
-create_page('Über uns', '', 'ueber-uns.php');
-create_page('Datenschutz', '', 'datenschutz.php');
-create_page('Speisekarte', '', 'speisekarte.php');
-
 function useNonBreakingSpace($text)
 {
 	// Liste der Einheiten
 	$einheiten = ['ml', 'g', 'gr', 'l', 'kg', 'cl', '€'];
 
-	// Für jede Einheit das Leerzeichen davor durch ein geschütztes Leerzeichen ersetzen
+	// Leerzeichen vor einer Einheit (z. B. " 250 ml", "3,50 €") durch ein geschütztes Leerzeichen ersetzen.
+	// Kein \b: nach "€" steht kein Wortzeichen, \b würde dort nie greifen.
 	foreach ($einheiten as $einheit) {
-		// Suche nach optionalem Leerzeichen + Einheit (z.B. " 250 ml") und ersetze es durch "&nbsp;ml"
-		$text = preg_replace('/\s(?=' . $einheit . '\b)/i', '&nbsp;', $text);
+		$text = preg_replace('/\s(?=' . preg_quote($einheit, '/') . '(?![\p{L}\p{N}]))/iu', '&nbsp;', (string) $text) ?? $text;
 	}
 
 	return $text;
-}
-
-
-function debug_to_console($data)
-{
-	$output = $data;
-	if (is_array($output))
-		$output = implode(',', $output);
-
-	echo "<script>console.log('Debug Objects: " . $output . "' );</script>";
 }

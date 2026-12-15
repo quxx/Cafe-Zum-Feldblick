@@ -52,7 +52,9 @@ add_filter( 'block_editor_settings_all', function ( $settings, $context ) {
 		&& in_array( get_page_template_slug( $post->ID ), array( 'impressum.php', 'datenschutz.php' ), true );
 	$is_about = (bool) get_post_meta( $post->ID, '_feldblick_about_blocks', true )
 		&& get_page_template_slug( $post->ID ) === 'ueber-uns.php';
-	if ( $is_home || $is_legal || $is_about ) {
+	$is_contact = (bool) get_post_meta( $post->ID, '_feldblick_contact_blocks', true )
+		&& get_page_template_slug( $post->ID ) === 'kontakt.php';
+	if ( $is_home || $is_legal || $is_about || $is_contact ) {
 		$settings['styles'][] = array(
 			'css' => '.edit-post-visual-editor__post-title-wrapper, .editor-post-title { display: none !important; }',
 		);

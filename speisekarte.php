@@ -1,5 +1,48 @@
 <?php
 /* Template Name: Speisekarte */
+
+/** Gibt alle Einträge eines Pods-Beitragstyps als Speisekarten-Zeilen aus. */
+$zeige_kategorie = function ($pod_name, $item_class = 'col-12', $title_class = 'entry-title') {
+	$pods = pods($pod_name);
+	if (! $pods) {
+		echo '<p class="lead">Fehler: Speisekarte konnte nicht geladen werden.</p>';
+		return;
+	}
+	// Ohne limit liefert Pods nur die ersten 15 Einträge.
+	$pods->find(array('limit' => -1));
+	$anzahl = 0;
+	while ($pods->fetch()) {
+		$bezeichnung = useNonBreakingSpace($pods->display('bezeichnung'));
+		if (empty($bezeichnung)) {
+			continue;
+		}
+		$preis1 = $pods->display('preis1');
+		$preis2 = $pods->display('preis2');
+		$beschreibung = useNonBreakingSpace($pods->display('beschreibung'));
+		$beschreibung2 = useNonBreakingSpace($pods->display('beschreibung2'));
+		echo '<div class="' . esc_attr($item_class) . '">
+			<div class="mkd-pli-content-holder d-flex flex-column align-items-start">
+			<div class="mkd-pli-title-holder d-flex justify-content-between align-items-end w-100">
+			<div class="dots-container">';
+		echo '<h5 class="' . esc_attr($title_class) . ' m-0"><span>' . esc_html($bezeichnung) . '</span></h5>';
+		echo '<div class="mkd-pli-dots" style="border-color: rgba(71,71,71,0.2);border-style: dashed"></div>
+			</div>';
+		echo '<h5 class="mkd-pli-price m-0">' . esc_html($preis1) . (empty($preis2) ? '' : ' / ' . esc_html($preis2)) . '</h5>';
+		echo '</div>
+			<div class="mkd-pli-bottom-content">
+			<div class="mkd-pli-desc clearfix">';
+		echo '<p>' . esc_html($beschreibung) . (empty($beschreibung2) ? '' : '<br>' . esc_html($beschreibung2)) . '</p>';
+		echo '</div>
+			</div>
+			</div>
+			</div>';
+		$anzahl++;
+	}
+	if (0 === $anzahl) {
+		echo '<p class="lead">Keine Speisekarte verfügbar.</p>';
+	}
+};
+
 get_header();
 include_once("page-header.php");
 ?>
@@ -14,93 +57,11 @@ include_once("page-header.php");
 			</div>
 			<div class="col-12 col-md-6 align-content-top pe-md-4">
 				<h2>KUCHEN UND SÜßES</h2>
-				<?php
-				// Hol dir das Pods-Objekt für den Custom Post Type "speise"
-				$pods = pods('kuchen_und_susses');
-				if ($pods && $pods->find()) {
-					// Speise-Daten aus Pods abrufen
-					while ($pods->fetch()) {
-						$bezeichnung = useNonBreakingSpace($pods->display('bezeichnung'));
-						$preis1 = $pods->display('preis1');
-						$preis2 = $pods->display('preis2');
-						$beschreibung = useNonBreakingSpace($pods->display('beschreibung'));
-						if (!empty($bezeichnung)) {
-							echo '<div class="col-12">
-								<div class="mkd-pli-content-holder d-flex flex-column align-items-start">
-								<div class="mkd-pli-title-holder d-flex justify-content-between align-items-end w-100">
-								<div class="dots-container">';
-							echo '<h5 class="entry-title m-0"><span>' . esc_html($bezeichnung) . '</span></h5>';
-							echo '<div class="mkd-pli-dots" style="border-color: rgba(71,71,71,0.2);border-style: dashed"></div>
-								</div>';
-							echo '<h5 class="mkd-pli-price m-0">' . esc_html($preis1) . '';
-							if (!empty($preis2)) {
-								echo ' / ' . esc_html($preis2) . '</h5>';
-							} else {
-								echo '</h5>';
-							}
-							echo '</div>
-								<div class="mkd-pli-bottom-content">
-								<div class="mkd-pli-desc clearfix">';
-							echo '<p>' . esc_html($beschreibung) . '</p>';
-							echo '</div>
-								</div>
-								</div>
-								</div>';
-						} else {
-							// Fallback-Text für leere Ergebnisse
-							echo '<p class="lead">Keine Speisekarte verfügbar.</p>';
-						}
-					}
-				} else {
-					// Fehler-Handling, wenn Pods-Instanz nicht verfügbar ist
-					echo '<p class="lead">Fehler: Speisekarte konnte nicht geladen werden.</p>';
-				}
-				?>
+				<?php $zeige_kategorie('kuchen_und_susses'); ?>
 			</div>
 			<div class="col-12 col-md-6 align-content-top ps-md-4">
 				<h2 class="text-uppercase pt-3 pt-md-0">Herzhaftes</h2>
-				<?php
-				// Hol dir das Pods-Objekt für den Custom Post Type "speise"
-				$pods = pods('herzhaftes');
-				if ($pods && $pods->find()) {
-					// Speise-Daten aus Pods abrufen
-					while ($pods->fetch()) {
-						$bezeichnung = useNonBreakingSpace($pods->display('bezeichnung'));
-						$preis1 = $pods->display('preis1');
-						$preis2 = $pods->display('preis2');
-						$beschreibung = useNonBreakingSpace($pods->display('beschreibung'));
-						if (!empty($bezeichnung)) {
-							echo '<div class="col-12">
-								<div class="mkd-pli-content-holder d-flex flex-column align-items-start">
-								<div class="mkd-pli-title-holder d-flex justify-content-between align-items-end w-100">
-								<div class="dots-container">';
-							echo '<h5 class="entry-title m-0"><span>' . esc_html($bezeichnung) . '</span></h5>';
-							echo '<div class="mkd-pli-dots" style="border-color: rgba(71,71,71,0.2);border-style: dashed"></div>
-								</div>';
-							echo '<h5 class="mkd-pli-price m-0">' . esc_html($preis1) . '';
-							if (!empty($preis2)) {
-								echo ' / ' . esc_html($preis2) . '</h5>';
-							} else {
-								echo '</h5>';
-							}
-							echo '</div>
-								<div class="mkd-pli-bottom-content">
-								<div class="mkd-pli-desc clearfix">';
-							echo '<p>' . esc_html($beschreibung) . '</p>';
-							echo '</div>
-								</div>
-								</div>
-								</div>';
-						} else {
-							// Fallback-Text für leere Ergebnisse
-							echo '<p class="lead">Keine Speisekarte verfügbar.</p>';
-						}
-					}
-				} else {
-					// Fehler-Handling, wenn Pods-Instanz nicht verfügbar ist
-					echo '<p class="lead">Fehler: Speisekarte konnte nicht geladen werden.</p>';
-				}
-				?>
+				<?php $zeige_kategorie('herzhaftes'); ?>
 			</div>
 		</div>
 		<div class="linie"></div>
@@ -113,136 +74,13 @@ include_once("page-header.php");
 			</div>
 			<div class="col-12 col-md-6 align-content-top pe-md-4">
 				<h2>HEIßGETRÄNKE</h2>
-				<?php
-				// Hol dir das Pods-Objekt für den Custom Post Type "speise"
-				$pods = pods('heissgetranke');
-				if ($pods && $pods->find()) {
-					// Speise-Daten aus Pods abrufen
-					while ($pods->fetch()) {
-						$bezeichnung = useNonBreakingSpace($pods->display('bezeichnung'));
-						$preis1 = $pods->display('preis1');
-						$preis2 = $pods->display('preis2');
-						$beschreibung = useNonBreakingSpace($pods->display('beschreibung'));
-						if (!empty($bezeichnung)) {
-							echo '<div class="col-12">
-								<div class="mkd-pli-content-holder d-flex flex-column align-items-start">
-								<div class="mkd-pli-title-holder d-flex justify-content-between align-items-end w-100">
-								<div class="dots-container">';
-							echo '<h5 class="entry-title m-0"><span>' . esc_html($bezeichnung) . '</span></h5>';
-							echo '<div class="mkd-pli-dots" style="border-color: rgba(71,71,71,0.2);border-style: dashed"></div>
-								</div>';
-							echo '<h5 class="mkd-pli-price m-0">' . esc_html($preis1) . '';
-							if (!empty($preis2)) {
-								echo ' / ' . esc_html($preis2) . '</h5>';
-							} else {
-								echo '</h5>';
-							}
-							echo '</div>
-								<div class="mkd-pli-bottom-content">
-								<div class="mkd-pli-desc clearfix">';
-							echo '<p>' . esc_html($beschreibung) . '</p>';
-							echo '</div>
-								</div>
-								</div>
-								</div>';
-						} else {
-							// Fallback-Text für leere Ergebnisse
-							echo '<p class="lead">Keine Speisekarte verfügbar.</p>';
-						}
-					}
-				} else {
-					// Fehler-Handling, wenn Pods-Instanz nicht verfügbar ist
-					echo '<p class="lead">Fehler: Speisekarte konnte nicht geladen werden.</p>';
-				}
-				?>
+				<?php $zeige_kategorie('heissgetranke'); ?>
 				<h2 class="text-uppercase pt-3">Alkoholfreie Getränke</h2>
-				<?php
-				// Hol dir das Pods-Objekt für den Custom Post Type "speise"
-				$pods = pods('alkoholfreie_getraen');
-				if ($pods && $pods->find()) {
-					// Speise-Daten aus Pods abrufen
-					while ($pods->fetch()) {
-						$bezeichnung = useNonBreakingSpace($pods->display('bezeichnung'));
-						$preis1 = $pods->display('preis1');
-						$preis2 = $pods->display('preis2');
-						$beschreibung = useNonBreakingSpace($pods->display('beschreibung'));
-						if (!empty($bezeichnung)) {
-							echo '<div class="col-12">
-								<div class="mkd-pli-content-holder d-flex flex-column align-items-start">
-								<div class="mkd-pli-title-holder d-flex justify-content-between align-items-end w-100">
-								<div class="dots-container">';
-							echo '<h5 class="entry-title m-0"><span>' . esc_html($bezeichnung) . '</span></h5>';
-							echo '<div class="mkd-pli-dots" style="border-color: rgba(71,71,71,0.2);border-style: dashed"></div>
-								</div>';
-							echo '<h5 class="mkd-pli-price m-0">' . esc_html($preis1) . '';
-							if (!empty($preis2)) {
-								echo ' / ' . esc_html($preis2) . '</h5>';
-							} else {
-								echo '</h5>';
-							}
-							echo '</div>
-								<div class="mkd-pli-bottom-content">
-								<div class="mkd-pli-desc clearfix">';
-							echo '<p>' . esc_html($beschreibung) . '</p>';
-							echo '</div>
-								</div>
-								</div>
-								</div>';
-						} else {
-							// Fallback-Text für leere Ergebnisse
-							echo '<p class="lead">Keine Speisekarte verfügbar.</p>';
-						}
-					}
-				} else {
-					// Fehler-Handling, wenn Pods-Instanz nicht verfügbar ist
-					echo '<p class="lead">Fehler: Speisekarte konnte nicht geladen werden.</p>';
-				}
-				?>
+				<?php $zeige_kategorie('alkoholfreie_getraen'); ?>
 			</div>
 			<div class="col-12 col-md-6 align-content-top ps-md-4">
 				<h2 class="text-uppercase pt-3 pt-md-0">Alkoholische Getränke</h2>
-				<?php
-				// Hol dir das Pods-Objekt für den Custom Post Type "speise"
-				$pods = pods('alkoholische_getrank');
-				if ($pods && $pods->find()) {
-					// Speise-Daten aus Pods abrufen
-					while ($pods->fetch()) {
-						$bezeichnung = useNonBreakingSpace($pods->display('bezeichnung'));
-						$preis1 = $pods->display('preis1');
-						$preis2 = $pods->display('preis2');
-						$beschreibung = useNonBreakingSpace($pods->display('beschreibung'));
-						if (!empty($bezeichnung)) {
-							echo '<div class="col-12">
-								<div class="mkd-pli-content-holder d-flex flex-column align-items-start">
-								<div class="mkd-pli-title-holder d-flex justify-content-between align-items-end w-100">
-								<div class="dots-container">';
-							echo '<h5 class="entry-title m-0"><span>' . esc_html($bezeichnung) . '</span></h5>';
-							echo '<div class="mkd-pli-dots" style="border-color: rgba(71,71,71,0.2);border-style: dashed"></div>
-								</div>';
-							echo '<h5 class="mkd-pli-price m-0">' . esc_html($preis1) . '';
-							if (!empty($preis2)) {
-								echo ' / ' . esc_html($preis2) . '</h5>';
-							} else {
-								echo '</h5>';
-							}
-							echo '</div>
-								<div class="mkd-pli-bottom-content">
-								<div class="mkd-pli-desc clearfix">';
-							echo '<p>' . esc_html($beschreibung) . '</p>';
-							echo '</div>
-								</div>
-								</div>
-								</div>';
-						} else {
-							// Fallback-Text für leere Ergebnisse
-							echo '<p class="lead">Keine Speisekarte verfügbar.</p>';
-						}
-					}
-				} else {
-					// Fehler-Handling, wenn Pods-Instanz nicht verfügbar ist
-					echo '<p class="lead">Fehler: Speisekarte konnte nicht geladen werden.</p>';
-				}
-				?>
+				<?php $zeige_kategorie('alkoholische_getrank'); ?>
 			</div>
 		</div>
 		<div class="linie"></div>
@@ -254,59 +92,10 @@ include_once("page-header.php");
 					<br>Leinöl, Gewürzgurken und Honig
 				</p>
 			</div>
-			<?php
-			// Hol dir das Pods-Objekt für den Custom Post Type "speise"
-			$pods = pods('spezialitaten_aus_de');
-			if ($pods && $pods->find()) {
-				// Speise-Daten aus Pods abrufen
-				while ($pods->fetch()) {
-					$bezeichnung = useNonBreakingSpace($pods->display('bezeichnung'));
-					$preis1 = $pods->display('preis1');
-					$preis2 = $pods->display('preis2');
-					$beschreibung = useNonBreakingSpace($pods->display('beschreibung'));
-					$beschreibung2 = useNonBreakingSpace($pods->display('beschreibung2'));
-					if (!empty($bezeichnung)) {
-						echo '<div class="eintrag col-lg-6 col-md-6 col-sm-12 col-xs-12">
-								<div class="mkd-pli-content-holder d-flex flex-column align-items-start">
-								<div class="mkd-pli-title-holder d-flex justify-content-between align-items-end w-100">
-								<div class="dots-container">';
-						echo '<h5 class="mkd-pli-title entry-title m-0"><span>' . esc_html($bezeichnung) . '</span></h5>';
-						echo '<div class="mkd-pli-dots" style="border-color: rgba(71,71,71,0.2);border-style: dashed"></div>
-							</div>';
-						echo '<h5 class="mkd-pli-price m-0">' . esc_html($preis1) . '';
-						if (!empty($preis2)) {
-							echo ' / ' . esc_html($preis2) . '</h5>';
-						} else {
-							echo '</h5>';
-						}
-						echo '</div>
-								<div class="mkd-pli-bottom-content">
-								<div class="mkd-pli-desc clearfix">';
-						echo '<p>' . esc_html($beschreibung) . '';
-						if (!empty($beschreibung2)) {
-							echo '<br>' . esc_html($beschreibung2) . '</p>';
-						} else {
-							echo '</p>';
-						}
-						echo '</div>
-								</div>
-								</div>
-								</div>';
-					} else {
-						// Fallback-Text für leere Ergebnisse
-						echo '<p class="lead">Keine Speisekarte verfügbar.</p>';
-					}
-				}
-			} else {
-				// Fehler-Handling, wenn Pods-Instanz nicht verfügbar ist
-				echo '<p class="lead">Fehler: Speisekarte konnte nicht geladen werden.</p>';
-			}
-
-			?>
+			<?php $zeige_kategorie('spezialitaten_aus_de', 'eintrag col-lg-6 col-md-6 col-sm-12 col-xs-12', 'mkd-pli-title entry-title'); ?>
 		</div>
 		<p class="text-center irrtum">Preisangaben ohne Gewähr. Änderungen und Irrtümer vorbehalten.</p>
 	</div>
 </section>
 <?php
 get_footer();
-?>

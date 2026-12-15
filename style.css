@@ -68,7 +68,8 @@ Text Domain: cafe-zum-feldblick
 .feldblick-about-page.feldblick-about-intro::after { bottom: -30px; }
 .feldblick-about-page.feldblick-about-jobs::before { top: -29px; transform: rotate(180deg); }
 .feldblick-donation-preview { border: 0; background: #f4f3f2; pointer-events: none; }
-.editor-styles-wrapper:has(.feldblick-about-page) {
+.editor-styles-wrapper:has(.feldblick-about-page),
+.editor-styles-wrapper:has(.feldblick-contact-page) {
   --feldblick-about-container: none;
   font-family: Jost, sans-serif !important;
   font-size: 16px;
@@ -77,17 +78,20 @@ Text Domain: cafe-zum-feldblick
   background: #f3ece5;
   padding: 0 !important;
 }
-.editor-styles-wrapper:has(.feldblick-about-page)::after {
+.editor-styles-wrapper:has(.feldblick-about-page)::after,
+.editor-styles-wrapper:has(.feldblick-contact-page)::after {
   content: none !important;
   display: none !important;
 }
-.editor-styles-wrapper:has(.feldblick-about-page) .is-root-container {
+.editor-styles-wrapper:has(.feldblick-about-page) .is-root-container,
+.editor-styles-wrapper:has(.feldblick-contact-page) .is-root-container {
   max-width: none !important;
   width: 100%;
   padding: 0;
   margin: 0;
 }
-.editor-styles-wrapper:has(.feldblick-about-page) .is-root-container > .wp-block {
+.editor-styles-wrapper:has(.feldblick-about-page) .is-root-container > .wp-block,
+.editor-styles-wrapper:has(.feldblick-contact-page) .is-root-container > .wp-block {
   max-width: none !important;
   width: 100%;
   margin: 0;
@@ -98,8 +102,10 @@ Text Domain: cafe-zum-feldblick
 .editor-styles-wrapper:has(.feldblick-about-page) .feldblick-about-donation { margin: 6rem 0 !important; padding-left: 0; }
 .editor-styles-wrapper .feldblick-about-jobs { position: relative; padding-bottom: 4rem; }
 .editor-styles-wrapper .feldblick-about-jobs .content { padding-top: 4rem; justify-content: space-evenly; }
-.editor-styles-wrapper .feldblick-about-page .wp-block:not(.container) { max-width: none; }
-.editor-styles-wrapper .feldblick-about-page .container {
+.editor-styles-wrapper .feldblick-about-page .wp-block:not(.container),
+.editor-styles-wrapper .feldblick-contact-page .wp-block:not(.container) { max-width: none; }
+.editor-styles-wrapper .feldblick-about-page .container,
+.editor-styles-wrapper .feldblick-contact-page .container {
   width: 100%;
   max-width: var(--feldblick-about-container) !important;
   margin-inline: auto;
@@ -107,7 +113,8 @@ Text Domain: cafe-zum-feldblick
 .editor-styles-wrapper .feldblick-about-page .polaroid-item,
 .editor-styles-wrapper .feldblick-about-page figure.polaroid,
 .editor-styles-wrapper .feldblick-about-page .polaroid .components-resizable-box__container { width: 100%; }
-.editor-styles-wrapper .feldblick-about-page h1::before {
+.editor-styles-wrapper .feldblick-about-page h1::before,
+.editor-styles-wrapper .feldblick-contact-page h1::before {
   top: auto;
   bottom: 0;
   height: 0;
@@ -117,21 +124,36 @@ Text Domain: cafe-zum-feldblick
 .editor-styles-wrapper .feldblick-about-preview-header { position: relative; }
 .editor-styles-wrapper .feldblick-about-preview-header .navbar-absolute { top: 200px; }
 @media (min-width: 576px) {
-  .editor-styles-wrapper:has(.feldblick-about-page) { --feldblick-about-container: 540px; }
+  .editor-styles-wrapper:has(.feldblick-about-page),
+  .editor-styles-wrapper:has(.feldblick-contact-page) { --feldblick-about-container: 540px; }
 }
 @media (min-width: 768px) {
-  .editor-styles-wrapper:has(.feldblick-about-page) { --feldblick-about-container: 720px; }
+  .editor-styles-wrapper:has(.feldblick-about-page),
+  .editor-styles-wrapper:has(.feldblick-contact-page) { --feldblick-about-container: 720px; }
   .editor-styles-wrapper .feldblick-about-intro .container { text-align: left; }
 }
 @media (min-width: 992px) {
-  .editor-styles-wrapper:has(.feldblick-about-page) { --feldblick-about-container: 960px; }
+  .editor-styles-wrapper:has(.feldblick-about-page),
+  .editor-styles-wrapper:has(.feldblick-contact-page) { --feldblick-about-container: 960px; }
 }
 @media (min-width: 1200px) {
-  .editor-styles-wrapper:has(.feldblick-about-page) { --feldblick-about-container: 1140px; }
+  .editor-styles-wrapper:has(.feldblick-about-page),
+  .editor-styles-wrapper:has(.feldblick-contact-page) { --feldblick-about-container: 1140px; }
 }
 @media (min-width: 1400px) {
-  .editor-styles-wrapper:has(.feldblick-about-page) { --feldblick-about-container: 1320px; }
+  .editor-styles-wrapper:has(.feldblick-about-page),
+  .editor-styles-wrapper:has(.feldblick-contact-page) { --feldblick-about-container: 1320px; }
 }
+/* Contact page: icons as CSS so the editor's rich text cannot drop them. */
+.feldblick-contact-page .is-layout-flow > *,
+.feldblick-contact-page.is-layout-flow > * { margin-block-start: 0; }
+.feldblick-contact-icon::before {
+  font: var(--fa-font-solid, 900 1em 'Font Awesome 6 Free');
+  margin-right: .3em;
+}
+.feldblick-contact-phone::before { content: '\f095'; }
+.feldblick-contact-address::before { content: '\f3c5'; }
+.feldblick-contact-mail::before { content: '\f0e0'; }
 @media (max-width: 767.98px) {
   .feldblick-about-page .wp-block-columns.feldblick-about-row > .wp-block-column {
     flex-basis: 100% !important;
@@ -450,4 +472,45 @@ a img.aligncenter {
   top: 5px;
   width: auto;
   z-index: 100000; /* Above WP toolbar. */
+}
+
+/* Aktuelles: page numbers in the theme green; visible keyboard focus on the linked cards. */
+/* Subtle: grey numbers, green current page. Doubled class beats Bootstrap's .pagination, which loads later. */
+.pagination.feldblick-pagination {
+  gap: .75rem;
+  margin: 0;
+  --bs-pagination-color: #8a8a8a;
+  --bs-pagination-bg: transparent;
+  --bs-pagination-border-width: 0;
+  --bs-pagination-border-radius: .35rem;
+  --bs-pagination-hover-color: var(--bs-primary);
+  --bs-pagination-hover-bg: rgba(10, 70, 43, .08);
+  --bs-pagination-focus-color: var(--bs-primary);
+  --bs-pagination-focus-bg: rgba(10, 70, 43, .08);
+  --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(10, 70, 43, .25);
+  --bs-pagination-active-color: #fff;
+  --bs-pagination-active-bg: var(--bs-primary);
+}
+.pagination.feldblick-pagination .page-item .page-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  margin-left: 0;
+  font-weight: 600;
+  border-radius: var(--bs-pagination-border-radius);
+  background-image: none;
+}
+.pagination.feldblick-pagination .page-link.dots {
+  letter-spacing: .15em;
+  pointer-events: none;
+}
+a.card:focus-visible {
+  outline: 3px solid var(--bs-primary);
+  outline-offset: 3px;
+}
+@media (max-width: 575.98px) {
+  .pagination.feldblick-pagination { gap: .125rem; }
+  .pagination.feldblick-pagination .page-item .page-link { min-width: 2.125rem; height: 2.375rem; padding-inline: .25rem; }
 }

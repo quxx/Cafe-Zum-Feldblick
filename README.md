@@ -293,7 +293,8 @@ Zusammen mit den oben genannten Theme-Dateien vollständig übertragen:
 | Datei / Verzeichnis | Zweck |
 | --- | --- |
 | `functions.php` | Lädt zusätzlich die Einrichtung der Rechtstext-Seiten |
-| `inc/legal-content.php` | Sichere Einrichtung, Editor-Styles und Ausgabe |
+| `inc/page-blocks.php` | Gemeinsame sichere Einrichtung aller umgestellten Seiten |
+| `inc/legal-content.php` | Einrichtungsseite, Editor-Styles und Ausgabe |
 | `impressum.php`, `datenschutz.php` | Bestehende Templates mit Block-Ausgabe nach Einrichtung |
 | `content/impressum.html`, `content/datenschutz.html` | Validierte Anfangsinhalte als Blöcke |
 | `template-parts/legal/` vollständig | Bisherige PHP-Seiten als Ausgabe vor der Einrichtung |
@@ -416,7 +417,7 @@ geladen; deren Zieladresse steht in `template-parts/about/donation.php`.
 
 ### Zusätzliche Dateien übertragen
 
-- `functions.php` mit der Einbindung von `inc/about-content.php`.
+- `functions.php` mit der Einbindung von `inc/page-blocks.php` und `inc/about-content.php`.
 - `inc/about-content.php` und die aktuelle `inc/home-editor.php` vollständig.
 - `ueber-uns.php`, `assets/about-editor.js` und die aktuelle `style.css`.
 - `content/ueber-uns.html` mit den validierten Anfangsinhalten.
@@ -463,3 +464,50 @@ Die Einrichtung ist lokal in Studio erfolgt; sie muss auf Live separat ausgefüh
 werden. Spätere Bearbeitungen liegen in der Live-Datenbank und werden nicht mit
 einem Theme-Update übertragen. Für eine vollständige Rücknahme die gesicherte
 Theme-Version wiederherstellen; gespeicherte Block-Inhalte bleiben dabei erhalten.
+
+## 12. Kontaktseite als Blöcke einrichten
+
+Die bestehende Seite behält ID, URL `/kontakt/` und das Template **Kontakt**.
+Überschrift, Einleitungstexte, Reservierungshinweise sowie Telefonnummer,
+Adresse und E-Mail (Text und Link) sind direkt bearbeitbar. Kopfbereich,
+Footer und das Kontaktformular erscheinen als geschützte Vorschau; das Formular
+wird weiterhin in **Contact Form 7** gepflegt. Die Icons vor den Kontaktdaten
+kommen aus dem CSS und bleiben beim Bearbeiten erhalten.
+
+### Zusätzliche Dateien übertragen
+
+- `functions.php`, `inc/page-blocks.php`, `inc/contact-content.php`, die aktuelle `inc/about-content.php`
+  und `inc/home-editor.php`.
+- `kontakt.php`, `assets/about-editor.js` und die aktuelle `style.css`.
+- `content/kontakt.html` und `template-parts/contact/` vollständig.
+
+### Schritte im Live-Backend
+
+1. Datenbank sichern, Dateien ausrollen. Bis zur Einrichtung zeigt die Seite
+   ihre bisherige Ausgabe aus `template-parts/contact/legacy.php`.
+2. **Design → Kontakt – Inhalte** öffnen und bei der vorhandenen Seite einmal
+   **„Bisherige Inhalte als Blöcke übernehmen“** anklicken.
+3. Über **„Kontakt bearbeiten“** Texte ändern, **Aktualisieren**, Cache leeren.
+4. Öffentliche Seite auf Desktop und Handy prüfen: Texte, drei Kontaktdaten mit
+   Icons und Links, Formular absenden.
+
+Wie bei den anderen Seiten überschreibt eine erneute Einrichtung nichts, und
+Seiten mit vorhandenen Editor-Inhalten werden nicht angetastet.
+
+## 13. Wartung: Änderungen aus dem Code-Audit
+
+- **Seiten werden nicht mehr automatisch angelegt.** Früher hat das Theme bei
+  jedem Aufruf Impressum, Aktuelles, Kontakt, Über uns, Datenschutz und
+  Speisekarte angelegt, falls eine Seite mit diesem Titel fehlte. Neue Seiten
+  bitte unter **Seiten → Erstellen** anlegen und das passende Template zuweisen.
+- **Aktuelles** zeigt 12 Beiträge pro Seite, neueste zuerst, mit Seitenzahlen
+  darunter (`/aktuelles/page/2/` usw.).
+- **Öffnungszeiten:** Es gilt der zuletzt angelegte Eintrag unter
+  Öffnungszeiten. Für neue Zeiten einen neuen Eintrag anlegen oder den
+  vorhandenen bearbeiten.
+- **Speisekarte:** alle Einträge pro Kategorie (vorher höchstens 15).
+- **Selbsttest der Einrichtung** (nur lokal, legt Testseiten an und löscht sie):
+  `studio wp eval-file wp-content/themes/Cafe-Zum-Feldblick/tools/check-page-blocks.php`
+- Das Theme fügt keine eigenen Widget-Bereiche, Menüpositionen,
+  Customizer-Einstellungen oder Profilfelder mehr hinzu; keiner davon wurde
+  auf der Website ausgegeben.

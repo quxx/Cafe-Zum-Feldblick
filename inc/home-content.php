@@ -10,9 +10,12 @@ function cafe_zum_feldblick_home_content_page() {
 
 /** Output only a named group's children. Missing regions use the PHP fallback. */
 function cafe_zum_feldblick_render_home_region( $name ) {
-	$page = cafe_zum_feldblick_home_content_page();
-	if ( ! $page ) return false;
-	foreach ( parse_blocks( $page->post_content ) as $block ) {
+	static $blocks = null; // Parse once per request, not once per region.
+	if ( null === $blocks ) {
+		$page = cafe_zum_feldblick_home_content_page();
+		$blocks = $page ? parse_blocks( $page->post_content ) : array();
+	}
+	foreach ( $blocks as $block ) {
 		if ( $block['blockName'] === 'core/group' && ( $block['attrs']['anchor'] ?? '' ) === $name ) {
 			foreach ( $block['innerBlocks'] as $child ) echo render_block( $child );
 			return true;

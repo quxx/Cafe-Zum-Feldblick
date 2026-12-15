@@ -4,6 +4,15 @@
 get_header();
 
 include_once("page-header.php");
+
+// Auf einer statischen Seite steht die Seitenzahl je nach URL in "paged" oder "page".
+$seite = max(1, (int) get_query_var('paged'), (int) get_query_var('page'));
+$beitraege = new WP_Query(array(
+  'posts_per_page' => 12,
+  'paged'          => $seite,
+  'orderby'        => 'date',
+  'order'          => 'DESC',
+));
 ?>
 <section id="aktuelles" class="container-fluid pe-0 ps-0 ms-0 me-0 block block-padding page-height">
   <div class="text-center">
@@ -15,31 +24,32 @@ include_once("page-header.php");
   <div class="container px-4 pt-3">
     <div class="row">
       <?php
-      query_posts('');
-      while (have_posts()) : the_post(); ?>
-        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-5">
-          <article class="card border-0 " id="post-<?php the_ID(); ?>" <?php post_class('grid-item'); ?> onclick="document.location='<?php the_permalink(); ?>'">
-            <?php
-            if (has_post_thumbnail()) {
-              echo '<img class="card-img-top card-img" src="' . get_the_post_thumbnail_url() . '" alt="Card image cap">';
-            } else {
-              echo '<img class="card-img-top card-img" src="' . get_template_directory_uri() . '/assets/img/fahrradcafe-schild-2.jpg" alt="Card image cap">';
-            }
-            ?>
-            <div class="card-body position-relative">
-              <h5 class="card-title"><?php echo get_the_title(); ?></h5>
-              <p class="card-text"><?php echo get_the_excerpt(); ?></p>
-              <u class="position-absolute bottom-0 readMore text-muted mb-0">Weiterlesen</u>
-            </div>
-            <div class="card-footer">
-              <small class="text-muted"><?php echo get_the_date() ?></small>
-            </div>
-          </article>
-        </div>
+      while ($beitraege->have_posts()) : $beitraege->the_post(); ?>
+        <article id="post-<?php the_ID(); ?>" <?php post_class('col-12 col-sm-6 col-lg-4 col-xl-3 mb-5 grid-item'); ?>>
+          <?php get_template_part('template-parts/post-card'); ?>
+        </article>
       <?php
       endwhile;
-      wp_reset_query(); ?>
+      wp_reset_postdata(); ?>
     </div>
+    <?php
+    $links = paginate_links(array(
+      'total'     => $beitraege->max_num_pages,
+      'current'   => $seite,
+      'type'      => 'array',
+      'mid_size'  => 1,
+      'prev_text' => '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Neuere Beiträge</span>',
+      'next_text' => '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Ältere Beiträge</span>',
+    ));
+    if ($links) : ?>
+      <nav class="d-flex justify-content-center" aria-label="Seiten">
+        <ul class="pagination justify-content-center feldblick-pagination">
+          <?php foreach ($links as $link) : ?>
+            <li class="page-item<?php echo strpos($link, 'current') !== false ? ' active' : ''; ?>"><?php echo str_replace('page-numbers', 'page-link page-numbers', $link); ?></li>
+          <?php endforeach; ?>
+        </ul>
+      </nav>
+    <?php endif; ?>
   </div>
 </section>
 

@@ -3,7 +3,8 @@
 			if ( ! function_exists( 'zeige_speisekarte_auszug' ) ) {
 			function zeige_speisekarte_auszug($pods_instance, &$counter, $max = 8)
 			{
-				if ($pods_instance && $pods_instance->find()) {
+				// Ohne limit liefert Pods nur die ersten 15 Einträge.
+				if ($pods_instance && $pods_instance->find(array('limit' => -1))) {
 					while ($pods_instance->fetch() && $counter < $max) {
 						$auszug = $pods_instance->display('in_auszug_aus_der_speisekarte_zeigen');
 						if ($auszug == 'Ja') {

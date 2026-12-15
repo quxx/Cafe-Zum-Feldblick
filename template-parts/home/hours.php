@@ -10,11 +10,12 @@
 		$mypod = pods('oeffnungszeit');
 
 		// Überprüfen, ob $mypod erfolgreich initialisiert wurde
-		if ($mypod && $mypod->find()) {
+		if ($mypod && $mypod->find(array('orderby' => 't.post_date DESC', 'limit' => 1))) {
 			$opening_hours = '';
+			$info = '';
 
-			// Öffnungszeiten-Daten aus Pods abrufen
-			while ($mypod->fetch()) {
+			// Es gilt der zuletzt angelegte Öffnungszeiten-Eintrag.
+			if ($mypod->fetch()) {
 				$opening_hours = $mypod->display('text');
 				$info = $mypod->display('info');
 			}

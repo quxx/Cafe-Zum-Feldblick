@@ -386,18 +386,21 @@ if (! function_exists('cafe_zum_feldblick_comment')) {
  */
 function cafe_zum_feldblick_scripts_loader()
 {
-	$theme_version = wp_get_theme()->get('Version');
+	// File modification time as version: a deploy changes the URL, so browsers drop their cached copy.
+	$version = function ($file) {
+		return (string) @filemtime(get_theme_file_path($file));
+	};
 
 	// 1. Styles.
-	wp_enqueue_style('style', get_theme_file_uri('style.css'), array(), $theme_version, 'all');
-	wp_enqueue_style('main', get_theme_file_uri('build/main.css'), array(), $theme_version, 'all'); // main.scss: Compiled Framework source + custom styles.
+	wp_enqueue_style('style', get_theme_file_uri('style.css'), array(), $version('style.css'), 'all');
+	wp_enqueue_style('main', get_theme_file_uri('build/main.css'), array(), $version('build/main.css'), 'all'); // main.scss: Compiled Framework source + custom styles.
 
 	if (is_rtl()) {
-		wp_enqueue_style('rtl', get_theme_file_uri('build/rtl.css'), array(), $theme_version, 'all');
+		wp_enqueue_style('rtl', get_theme_file_uri('build/rtl.css'), array(), $version('build/rtl.css'), 'all');
 	}
 
 	// 2. Scripts.
-	wp_enqueue_script('mainjs', get_theme_file_uri('build/main.js'), array(), $theme_version, true);
+	wp_enqueue_script('mainjs', get_theme_file_uri('build/main.js'), array(), $version('build/main.js'), true);
 
 	if (is_singular() && comments_open() && get_option('thread_comments')) {
 		wp_enqueue_script('comment-reply');
